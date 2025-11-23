@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyanometer Home Page</title>
+
+  <style>
+    :root{
+      --blocks-offset-y: -60px;
+      --next-right: 380px;
+      --next-top: 46%;
+      --bg-per: 3s;
+      --bg-fade-seconds: 1s;
+      --bg-blur: 3px;
+      --bg-opacity: 0.50;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; margin: 0; font-family: "Didot","Bodoni MT",serif; overflow: hidden; background: #ffffff; }
+
+    .bg{
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg .slide{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(var(--bg-blur));
+      opacity: 0;
+      pointer-events: none;
+      animation: xfade calc(var(--bg-per) * 11) linear infinite;
+      animation-delay: calc(var(--bg-per) * var(--i));
+    }
+    .bg .slide:first-child{
+      opacity: var(--bg-opacity);
+      animation-delay: 0s;
+    }
+
+    @keyframes xfade{
+      0%   { opacity: 0; }
+      6%   { opacity: var(--bg-opacity); }
+      14%  { opacity: var(--bg-opacity); }
+      20%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .content{
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    h1{
+      text-align: center;
+      margin: 50px 0 0;
+      font-size: 80px;
+      letter-spacing: 2px;
+      user-select: none;
+      color: white; 
+      text-shadow: 0 0 8px rgba(0,0,0,0.3);
+    }
+
+    .blocks-wrap{
+      position: relative;
+      width: 100vw;
+      height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateY(var(--blocks-offset-y));
+    }
+
+    .block{
+      position: absolute;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .block:hover{ box-shadow: 0 0 20px rgba(0,0,0,0.25); }
+
+    .next{
+      position: absolute;
+      right: var(--next-right);
+      top: var(--next-top);
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: white;
+      text-decoration: none;
+      background: rgba(0,0,0,0.3);
+      padding: 8px 16px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      opacity: 0.6;
+      z-index: 999;
+      user-select: none;
+    }
+    .next:hover{
+      background: rgba(255,255,255,0.2);
+      opacity: 1;
+      transform: translateY(-50%) scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" id="bg">
+    <img class="slide" style="--i:0"  src="sky-1.jpg"  alt="">
+    <img class="slide" style="--i:1"  src="sky-2.jpg"  alt="">
+    <img class="slide" style="--i:2"  src="sky-3.jpg"  alt="">
+    <img class="slide" style="--i:3"  src="sky-4.jpg"  alt="">
+    <img class="slide" style="--i:4"  src="sky-5.jpg"  alt="">
+    <img class="slide" style="--i:5"  src="sky-6.jpg"  alt="">
+    <img class="slide" style="--i:6"  src="sky-7.jpg"  alt="">
+    <img class="slide" style="--i:7"  src="sky-8.jpg"  alt="">
+    <img class="slide" style="--i:8"  src="sky-9.jpg"  alt="">
+    <img class="slide" style="--i:9"  src="sky-10.jpg" alt="">
+    <img class="slide" style="--i:10" src="sky-11.jpg" alt="">
+  </div>
+
+  <div class="content">
+    <h1>Cyanometer</h1>
+
+    <div class="blocks-wrap" id="blocksWrap">
+      <a data-index="1"  href="page-1.html"  class="block" style="width:380px;height:160px;background:#9abcb2;transform:rotate(-10deg) translate(0px,20px);"></a>
+     <a data-index="11" href="page-11.html" class="block" style="width:360px;height:150px;background:#ff7c35;transform:rotate(60deg) translate(0,10px);"></a>
+      <a data-index="3"  href="page-3.html"  class="block" style="width:340px;height:180px;background:#244d86;transform:rotate(-20deg) translate(0,10px);"></a>
+      <a data-index="10" href="page-10.html" class="block" style="width:320px;height:140px;background:#7aadff;transform:rotate(-55deg) translate(0,0);"></a>
+      <a data-index="2"  href="page-2.html"  class="block" style="width:300px;height:150px;background:#d8b28c;transform:rotate(35deg) translate(-20px,0px);"></a>
+      <a data-index="4"  href="page-4.html"  class="block" style="width:330px;height:150px;background:#e4cfb0;transform:rotate(8deg) translate(0,-15px);"></a>
+      <a data-index="5"  href="page-5.html"  class="block" style="width:360px;height:160px;background:#cfd2d8;transform:rotate(18deg) translate(0,0);"></a>
+      <a data-index="6"  href="page-6.html"  class="block" style="width:280px;height:130px;background:#7a7670;transform:rotate(-32deg) translate(-10px,0px);"></a>
+      <a data-index="7"  href="page-7.html"  class="block" style="width:250px;height:140px;background:#dec2c0;transform:rotate(40deg) translate(0,20px);"></a>
+      <a data-index="8"  href="page-8.html"  class="block" style="width:200px;height:120px;background:#b3c9f3;transform:rotate(-8deg) translate(0,10px);"></a>
+      <a data-index="9"  href="page-9.html"  class="block" style="width:230px;height:130px;background:#f3b86a;transform:rotate(90deg) translate(0,0);"></a>
+
+      <a class="next" id="nextBtn" href="javascript:void(0)">→ next</a>
+    </div>
+  </div>
+
+  <script>
+  // 取到页面所有 block（保持 NodeList 一份用来绑定事件）
+  const allBlocks = Array.from(document.querySelectorAll('.block'));
+  const nextBtn = document.getElementById('nextBtn');
+
+  // 默认采用 DOM 顺序（你现在的初始构图顺序）
+  let blocks = allBlocks.slice();
+
+  // 如果带了 ?top=n，就把顺序改成：n+1..11, 1..n（让 n 在最上面且下面是 n+1）
+  const params = new URLSearchParams(location.search);
+  const n = parseInt(params.get('top'), 10);
+  if (!isNaN(n)) {
+    // 先按 data-index 升序排好 1..11
+    const asc = allBlocks.slice().sort((a, b) => (+a.dataset.index) - (+b.dataset.index));
+    const pos = asc.findIndex(b => +b.dataset.index === n);
+    if (pos > -1) {
+      // 变成 n+1..11, 1..n
+      blocks = asc.slice(pos + 1).concat(asc.slice(0, pos + 1));
+    }
+  }
+
+  // 应用 z-index（数组最后一个是最上面）
+  function applyZ() {
+    blocks.forEach((b, i) => b.style.zIndex = i);
+  }
+  applyZ();
+
+  // next：把“当前最上面的”移到数组最前面，让“它下面那个”成为新的最上面
+  nextBtn.addEventListener('click', () => {
+    blocks.unshift(blocks.pop());  // 右旋一位：最后一个（当前最上）到最前
+    applyZ();                      // 此时新的最后一个就是“原来的倒数第二个”
+  });
+
+  // 双击进入目标页；单击不跳
+  allBlocks.forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+    a.addEventListener('dblclick', e => {
+      e.preventDefault();
+      const idx = a.dataset.index;
+      const url = new URL(a.getAttribute('href'), location.href);
+      url.searchParams.set('top', idx);  // 把当前编号带过去
+      location.href = url.toString();
+    });
+  });
+</script>
+
+</body>
+</html>
